@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --sky: #1cb5e0;
+  --sky-deep: #0a7ea4;
+  --lime: #b8e63b;
+  --coral: #ff5c4d;
+  --ink: #0c2a3a;
+  --foam: #f3fbfd;
+  --mist: #d7f0f8;
+  --background: #e8f7fc;
+  --foreground: #0c2a3a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-foam: var(--foam);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--foreground);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(184, 230, 59, 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 95% 5%, rgba(28, 181, 224, 0.4), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 92, 77, 0.18), transparent 55%),
+    linear-gradient(180deg, #dff6fd 0%, #f7fcff 45%, #eaf8f0 100%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bounce-once {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  70% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bounce-once {
+  animation: bounce-once 0.7s ease both;
+}
+
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+.stagger-2 {
+  animation-delay: 0.12s;
+}
+.stagger-3 {
+  animation-delay: 0.19s;
+}
+.stagger-4 {
+  animation-delay: 0.26s;
+}
+.stagger-5 {
+  animation-delay: 0.33s;
+}
+
+/* Estrellas nativas (sin JavaScript) — look simple dorado */
+.hj-rate__title {
+  margin: 0 0 6px;
+  font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0c2a3a;
+}
+
+.hj-rate__stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 4px;
+}
+
+.hj-rate__input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.hj-rate__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: #c8d4dc;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.12s ease, transform 0.12s ease, text-shadow 0.12s ease;
+}
+
+.hj-rate__label:active {
+  transform: scale(0.9);
+}
+
+.hj-rate__input:focus-visible + .hj-rate__label {
+  outline: 2px solid #1cb5e0;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Selección: la estrella tocada y las anteriores quedan doradas */
+.hj-rate__input:checked + .hj-rate__label,
+.hj-rate__input:checked ~ .hj-rate__label,
+.hj-rate__label:hover,
+.hj-rate__label:hover ~ .hj-rate__label {
+  color: #ffb020;
+  text-shadow: 0 1px 6px rgba(255, 176, 32, 0.45);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

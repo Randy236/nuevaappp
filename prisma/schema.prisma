@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Neon: URL sin pooler (Direct connection) para migraciones
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("encargada")
+  createdAt    DateTime @default(now())
+}
+
+model User {
+  id           String      @id @default(cuid())
+  firstName    String
+  lastName     String
+  phone        String
+  email        String      @unique
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  children     Child[]
+  visits       Visit[]
+  promotions   Promotion[]
+}
+
+model Child {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  birthday  DateTime
+  createdAt DateTime @default(now())
+}
+
+model Visit {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitDate DateTime @default(now())
+  activity  String
+  points    Int      @default(10)
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model Promotion {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  startDate   DateTime
+  endDate     DateTime
+  /// todos | registrados | cumpleanos | personal
+  target      String   @default("registrados")
+  /// Si target = personal, solo este usuario la ve
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status      String   @default("activo")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SongRequest {
+  id         String   @id @default(cuid())
+  clientName String?
+  songTitle  String
+  artist     String
+  status     String   @default("pendiente")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  imageUrl    String?
+  eventDate   DateTime
+  status      String   @default("activo")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  clientName   String?
+  attention    Int
+  cleanliness  Int
+  games        Int
+  organization Int
+  comment      String?
+  createdAt    DateTime @default(now())
+}
